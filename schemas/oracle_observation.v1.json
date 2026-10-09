@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "modality": {
+      "enum": [
+        "SAR_DUAL_POL",
+        "BASESTATION_HEARTBEAT",
+        "GNSS_R",
+        "ISAC"
+      ]
+    },
+    "content": {
+      "type": "object"
+    },
+    "region_h3": {
+      "type": "string",
+      "pattern": "^[89a-f][0-9a-f]{14}$"
+    }
+  },
+  "required": [
+    "modality",
+    "content",
+    "region_h3"
+  ],
+  "propertyNames": {
+    "not": {
+      "enum": [
+        "true_pos_xy_m",
+        "ground_truth_targets"
+      ]
+    }
+  }
+}

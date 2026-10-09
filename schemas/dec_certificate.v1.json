@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "disaster_level": {
+      "enum": [
+        "RED",
+        "YELLOW",
+        "DISMISSED"
+      ]
+    },
+    "obs_commitment": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    }
+  },
+  "required": [
+    "disaster_level",
+    "obs_commitment"
+  ]
+}

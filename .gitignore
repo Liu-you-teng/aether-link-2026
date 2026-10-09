@@ -1,0 +1,7 @@
+out/
+node_modules/
+contracts/lib/
+zk/tests/*.results.json
+sim/*.json
+*.ptau
+*.zkey
