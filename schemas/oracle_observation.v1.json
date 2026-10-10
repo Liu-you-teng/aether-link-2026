@@ -1,34 +1,184 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-link.tw/schemas/oracle_observation.v1.json",
+  "title": "單一物理觀測（預言機輸入）",
   "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "obs_id",
+    "modality",
+    "source_id",
+    "t_s",
+    "cell_id",
+    "quality"
+  ],
   "properties": {
+    "schema": {
+      "const": "oracle_observation.v1"
+    },
+    "obs_id": {
+      "type": "string"
+    },
     "modality": {
       "enum": [
-        "SAR_DUAL_POL",
-        "BASESTATION_HEARTBEAT",
-        "GNSS_R",
-        "ISAC"
+        "sar",
+        "optical",
+        "gnssr",
+        "bts_heartbeat",
+        "uav_isac",
+        "gnss_selfreport",
+        "night_lights"
       ]
     },
-    "content": {
-      "type": "object"
-    },
-    "region_h3": {
+    "source_id": {
       "type": "string",
-      "pattern": "^[89a-f][0-9a-f]{14}$"
+      "description": "觀測者識別，例如 S1A、S2B、TRITON、VIIRS-DNB、BTS-A-001、UAV-07"
+    },
+    "t_s": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "UNIX 秒"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^TW-[0-9]{5}-[0-9]{5}$",
+      "description": "0.01° 網格索引：TW-<lat*100>-<lon*100>，約 1.1 km"
+    },
+    "anchor_llh": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      },
+      "description": "相對座標錨點 [lat_deg, lon_deg, h_m]"
+    },
+    "delta_enu_m": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "相對錨點之 ENU 位移（m）"
+    },
+    "cov_xy_m2": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "位置協方差（m²），對稱正定"
+    },
+    "change_vec": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "2D 變化向量，如 SAR [ΔVV, ΔVH]（dB）"
+    },
+    "change_cov": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "變化向量協方差（dB²）"
+    },
+    "feature": {
+      "title": "純量特徵",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value",
+        "sigma"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "sar_backscatter_change_db",
+            "optical_ndvi_drop",
+            "gnssr_sigma0_db",
+            "heartbeat_gap_s",
+            "uav_terrain_anomaly",
+            "night_light_ratio"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "sigma": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "quality": {
+      "title": "資料品質",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valid"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "cloud_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "incidence_deg": {
+          "type": "number"
+        }
+      }
+    },
+    "source_sig": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]*$"
     }
   },
-  "required": [
-    "modality",
-    "content",
-    "region_h3"
-  ],
-  "propertyNames": {
-    "not": {
-      "enum": [
-        "true_pos_xy_m",
-        "ground_truth_targets"
+  "anyOf": [
+    {
+      "required": [
+        "delta_enu_m",
+        "cov_xy_m2",
+        "anchor_llh"
+      ]
+    },
+    {
+      "required": [
+        "change_vec",
+        "change_cov"
+      ]
+    },
+    {
+      "required": [
+        "feature"
       ]
     }
-  }
+  ]
 }

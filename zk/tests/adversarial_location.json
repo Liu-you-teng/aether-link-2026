@@ -1,0 +1,138 @@
+[
+ {
+  "id": "honest_baseline",
+  "expected_int_decision": true,
+  "desc": "誠實終端，應通過",
+  "input": {
+   "dx": "12000",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "spoof_200m",
+  "expected_int_decision": false,
+  "desc": "偽造 200 m",
+  "input": {
+   "dx": "2000000",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "inflate_cov_above_cap",
+  "expected_int_decision": false,
+  "desc": "灌大不確定度（超過政策上限）來掩護 900 m 偽造",
+  "input": {
+   "dx": "9000000",
+   "dy": "-7000",
+   "rxx": "500000000000",
+   "rxy": "30000000",
+   "ryy": "500000000000",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "overconfident_cov_below_floor",
+  "expected_int_decision": false,
+  "desc": "謊報過度精準（低於政策下限）",
+  "input": {
+   "dx": "12000",
+   "dy": "-7000",
+   "rxx": "9999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "dx_beyond_range_2^31",
+  "expected_int_decision": false,
+  "desc": "位移超出範圍",
+  "input": {
+   "dx": "2147483648",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "field_wraparound_dx",
+  "expected_int_decision": false,
+  "desc": "利用有限域繞回偽裝",
+  "input": {
+   "dx": "10944121435919637611123202872628759005268518133512782905024990829187235247808",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "non_positive_definite_R",
+  "expected_int_decision": false,
+  "desc": "非正定協方差（|R_xy| 過大）",
+  "input": {
+   "dx": "12000",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "2000000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "negative_variance",
+  "expected_int_decision": false,
+  "desc": "負的變異數",
+  "input": {
+   "dx": "12000",
+   "dy": "-7000",
+   "rxx": "-5",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001"
+  }
+ },
+ {
+  "id": "inject_policy_tauQ",
+  "expected_int_decision": false,
+  "desc": "試圖自帶寬鬆門檻（政策已內建，多餘輸入會被拒）",
+  "input": {
+   "dx": "12000",
+   "dy": "-7000",
+   "rxx": "949999999",
+   "rxy": "30000000",
+   "ryy": "979999999",
+   "salt": "123456789",
+   "cellKey": "239712160",
+   "epoch": "490001",
+   "tauQ": "999999999"
+  }
+ }
+]

@@ -1,9 +1,77 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-link.tw/schemas/location_proof_input.v1.json",
+  "title": "位置證明電路輸入（FQS v1 量化後，全部為十進位字串）",
   "type": "object",
-  "patternProperties": {
-    "^.*$": {
-      "type": "string"
+  "additionalProperties": false,
+  "required": [
+    "dx",
+    "dy",
+    "rxx",
+    "rxy",
+    "ryy",
+    "salt",
+    "tauQ",
+    "covFloor",
+    "covCap",
+    "cellKey",
+    "epoch"
+  ],
+  "properties": {
+    "dx": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "dy": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "rxx": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "rxy": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "ryy": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "salt": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "tauQ": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "covFloor": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "covCap": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "cellKey": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "epoch": {
+      "type": "string",
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
     }
   }
 }

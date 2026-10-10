@@ -1,21 +1,109 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-link.tw/schemas/dec_certificate.v1.json",
+  "title": "災變事件證書（分級）",
   "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cell_id",
+    "epoch",
+    "state",
+    "evidence",
+    "k_required",
+    "k_passed",
+    "obs_commitment"
+  ],
   "properties": {
-    "disaster_level": {
+    "schema": {
+      "const": "dec_certificate.v1"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^TW-[0-9]{5}-[0-9]{5}$",
+      "description": "0.01° 網格索引：TW-<lat*100>-<lon*100>，約 1.1 km"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "結算時段索引（小時）"
+    },
+    "state": {
       "enum": [
-        "RED",
-        "YELLOW",
-        "DISMISSED"
+        "NORMAL",
+        "SUSPECTED",
+        "CONFIRMED",
+        "REJECTED",
+        "RECOVERED"
       ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "title": "單項證據",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "modality",
+          "obs_id",
+          "statistic",
+          "threshold",
+          "pass"
+        ],
+        "properties": {
+          "modality": {
+            "enum": [
+              "sar",
+              "optical",
+              "gnssr",
+              "bts_heartbeat",
+              "uav_isac",
+              "gnss_selfreport",
+              "night_lights"
+            ]
+          },
+          "obs_id": {
+            "type": "string"
+          },
+          "statistic": {
+            "type": "number",
+            "description": "Mahalanobis d² 或標準化變化量"
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "tier": {
+            "enum": [
+              "fast",
+              "arbiter"
+            ]
+          }
+        }
+      }
+    },
+    "k_required": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "k_passed": {
+      "type": "integer",
+      "minimum": 0
     },
     "obs_commitment": {
       "type": "string",
-      "pattern": "^[0-9]+$"
+      "pattern": "^-?[0-9]+$",
+      "description": "十進位整數字串（避免 JavaScript 超過 2^53 的精度流失）"
+    },
+    "culprit": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{1,16}$",
+      "description": "參與者代碼（模擬中以 A/B/C 匿名；衛星業者如 LEO1、D2D1）"
+    },
+    "proof_ref": {
+      "type": "string"
     }
-  },
-  "required": [
-    "disaster_level",
-    "obs_commitment"
-  ]
+  }
 }

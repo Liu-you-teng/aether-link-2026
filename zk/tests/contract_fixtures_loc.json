@@ -1,0 +1,30 @@
+[
+ {
+  "id": "node_in_disaster_cell",
+  "expected_int_decision": true,
+  "input": {
+   "dx": "8000",
+   "dy": "-11000",
+   "rxx": "209999999",
+   "rxy": "20000000",
+   "ryy": "239999999",
+   "salt": "987654321",
+   "cellKey": "239012156",
+   "epoch": "30"
+  }
+ },
+ {
+  "id": "authorizer_at_backup_center",
+  "expected_int_decision": true,
+  "input": {
+   "dx": "300",
+   "dy": "-200",
+   "rxx": "1199999",
+   "rxy": "100000",
+   "ryy": "1099999",
+   "salt": "987654322",
+   "cellKey": "241512068",
+   "epoch": "30"
+  }
+ }
+]

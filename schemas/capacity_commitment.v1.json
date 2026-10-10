@@ -1,13 +1,64 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-link.tw/schemas/capacity_commitment.v1.json",
+  "title": "韌性容量承諾（交易所掛單）",
   "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider",
+    "cell_id",
+    "capacity_mbps",
+    "window",
+    "premium_ntd_per_mbps_month",
+    "bond_ntd"
+  ],
   "properties": {
+    "schema": {
+      "const": "capacity_commitment.v1"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{1,16}$",
+      "description": "參與者代碼（模擬中以 A/B/C 匿名；衛星業者如 LEO1、D2D1）"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^TW-[0-9]{5}-[0-9]{5}$",
+      "description": "0.01° 網格索引：TW-<lat*100>-<lon*100>，約 1.1 km"
+    },
     "capacity_mbps": {
       "type": "number",
       "exclusiveMinimum": 0
+    },
+    "window": {
+      "title": "承諾期間",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_s",
+        "end_s"
+      ],
+      "properties": {
+        "start_s": {
+          "type": "integer"
+        },
+        "end_s": {
+          "type": "integer"
+        }
+      }
+    },
+    "premium_ntd_per_mbps_month": {
+      "type": "number",
+      "minimum": 0
+    },
+    "bond_ntd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "service_rate_ntd_per_gb": {
+      "type": "number",
+      "minimum": 0
     }
-  },
-  "required": [
-    "capacity_mbps"
-  ]
+  }
 }

@@ -1,13 +1,73 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aether-link.tw/schemas/service_receipt.v1.json",
+  "title": "災時服務收據（雙簽雜湊鏈）",
   "type": "object",
-  "properties": {
-    "consumed_bytes": {
-      "type": "number",
-      "minimum": 0
-    }
-  },
+  "additionalProperties": false,
   "required": [
-    "consumed_bytes"
-  ]
+    "schema",
+    "seq",
+    "host",
+    "home",
+    "subscriber_ref",
+    "cell_id",
+    "t_start_s",
+    "t_end_s",
+    "bytes",
+    "prev_hash",
+    "host_sig"
+  ],
+  "properties": {
+    "schema": {
+      "const": "service_receipt.v1"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "host": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{1,16}$",
+      "description": "參與者代碼（模擬中以 A/B/C 匿名；衛星業者如 LEO1、D2D1）"
+    },
+    "home": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]{1,16}$",
+      "description": "參與者代碼（模擬中以 A/B/C 匿名；衛星業者如 LEO1、D2D1）"
+    },
+    "subscriber_ref": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]*$"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^TW-[0-9]{5}-[0-9]{5}$",
+      "description": "0.01° 網格索引：TW-<lat*100>-<lon*100>，約 1.1 km"
+    },
+    "t_start_s": {
+      "type": "integer"
+    },
+    "t_end_s": {
+      "type": "integer"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]*$"
+    },
+    "host_sig": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]*$"
+    },
+    "credential_sig": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]*$"
+    },
+    "location_proof_ref": {
+      "type": "string"
+    }
+  }
 }
