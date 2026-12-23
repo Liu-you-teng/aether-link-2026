@@ -1,0 +1,228 @@
+{
+  "schema": "aether.case.telecom_timeline.v1",
+  "event": {
+    "name": "2025 丹娜絲颱風（DANAS，編號第 04 號）",
+    "landfall": "2025-07-06T23:40:00+08:00",
+    "landfall_place": "嘉義縣布袋鎮",
+    "exit": "2025-07-07T06:00:00+08:00",
+    "exit_place": "桃竹",
+    "sea_warning": "2025-07-05T08:30:00+08:00",
+    "land_warning": "2025-07-05T20:30:00+08:00",
+    "land_warning_lifted": "2025-07-07T11:30:00+08:00",
+    "src": [
+      "EY",
+      "R09"
+    ]
+  },
+  "sources": {
+    "R06": {
+      "title": "丹娜絲颱風災害應變處置報告第 6 報（統計截止 2025/7/6 21:00）",
+      "publisher": "中央災害應變中心",
+      "file": "data/raw/emic/danas_report_06.pdf",
+      "sha256": "5d1f71aaa77533a2f6976886e498b65d07fafec5b95e6e31059b5e3045a4d199"
+    },
+    "R09": {
+      "title": "丹娜絲颱風災害應變處置報告第 9 報（統計截止 2025/7/7 21:00）",
+      "publisher": "中央災害應變中心",
+      "file": "data/raw/emic/danas_report_09.pdf",
+      "url": "https://bear.emic.gov.tw/UploadFiles/DFile/D_DOC/9002934/7AFA8A7T5S9F5YES.PDF",
+      "sha256": "a3c90e14dae70ae83bac67a8b1adb5698c3f98ae3fdcf347179dd009db3fbd01"
+    },
+    "EY": {
+      "title": "丹娜絲颱風應變處置與復原情形懶人包（資料截至 2025/7/9 12:00）",
+      "publisher": "行政院",
+      "file": "data/raw/emic/danas_ey_summary.pdf",
+      "url": "https://www.ey.gov.tw/Page/448DE008087A1971/d6215b19-fc53-4373-989b-80ef81bf8277",
+      "sha256": "64668aa2f5c3daee1cadb97419ba44095df944c06040adc31e13c284ed652b4c"
+    },
+    "P0710": {
+      "title": "丹娜絲颱風中央災害應變中心新聞稿（2025/7/10 18 時；第 15 次工作會報）",
+      "publisher": "中央災害應變中心",
+      "file": "data/raw/emic/danas_press_20250710.pdf",
+      "sha256": "82cbe17208e31b3cabedf3f6333f198e4479257adf3f73c539850160a0453edf"
+    },
+    "M16": {
+      "title": "丹娜絲颱風中央災害應變中心第十六次工作會報暨情資研判會議紀錄（2025/7/11 9 時）",
+      "publisher": "中央災害應變中心",
+      "file": "data/raw/emic/danas_meeting_16.pdf",
+      "url": "https://bear.emic.gov.tw/UploadFiles/DFile/D_DOC/9002972/7A8A0AATDS4G3A6E.PDF",
+      "sha256": "0e634d5624f4b52a9c6ff73e9de7a371ef9ea8dc2e8c896aec17827111228efa"
+    },
+    "TWM0716": {
+      "title": "台灣大哥大丹娜絲災後修復（新聞，2025-07-16）",
+      "publisher": "工商時報／旺得富",
+      "url": "https://wantrich.chinatimes.com/news/20250716900032-420101"
+    },
+    "ITH": {
+      "title": "災害漫遊相關報導（iThome，2026-07-08）",
+      "publisher": "iThome",
+      "url": "https://www.ithome.com.tw/news/177175"
+    },
+    "PTS": {
+      "title": "NCC 災害漫遊作業要點（公視新聞網，2025-10-27）",
+      "publisher": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/778247"
+    }
+  },
+  "national_base_stations": [
+    {
+      "t": "2025-07-06T21:00:00+08:00",
+      "damaged": 0,
+      "restored": 0,
+      "pending": 0,
+      "src": "R06",
+      "note": "登陸前 2 小時 40 分；報告電信欄僅列「市話 20 戶，均修復」，未列基地台受損，記為 0。",
+      "quote": "電信(市話及基地台)：市話 20 戶，均修復。"
+    },
+    {
+      "t": "2025-07-07T21:00:00+08:00",
+      "damaged": 1357,
+      "restored": 531,
+      "pending": 826,
+      "eta": "2025-07-09",
+      "src": "R09",
+      "quote": "基地台:受損 1,357 座、已修復 531 座、待修復 826 座(待修復地區：南投縣、雲林縣、嘉義市、嘉義縣、臺南市、高雄市、屏東縣、澎湖縣)，預計 7 月 9 日修復。"
+    },
+    {
+      "t": "2025-07-09T12:00:00+08:00",
+      "damaged": 1360,
+      "restored": 987,
+      "pending": 373,
+      "eta": "2025-07-11T15:00:00+08:00",
+      "src": "EY",
+      "note": "restored = damaged − pending（原文未直接給出）；原定 7/9 修復的預估已延後至 7/11 15 時。",
+      "quote": "基地臺(受損1,360座，仍待修復373座，預計7月11日15時全數修復)"
+    },
+    {
+      "t": "2025-07-11T09:00:00+08:00",
+      "damaged": null,
+      "restored": null,
+      "pending": null,
+      "src": "M16",
+      "note": "預計全數修復時間前 6 小時，仍未完成；無數字。",
+      "quote": "另基地台及市話仍有部分待修復，請水電維生組儘速調派搶修人員……務必於本週完成搶修。"
+    }
+  ],
+  "national_landline_households": [
+    {
+      "t": "2025-07-06T21:00:00+08:00",
+      "out": 20,
+      "pending": 0,
+      "src": "R06"
+    },
+    {
+      "t": "2025-07-07T21:00:00+08:00",
+      "out": 12278,
+      "restored": 9051,
+      "pending": 3227,
+      "eta": "2025-07-10",
+      "src": "R09"
+    },
+    {
+      "t": "2025-07-09T12:00:00+08:00",
+      "out": 12258,
+      "pending": 994,
+      "eta": "2025-07-11T08:00:00+08:00",
+      "src": "EY",
+      "note": "累計中斷戶數較第 9 報少 20 戶，屬統計修正。"
+    }
+  ],
+  "national_power_households": [
+    {
+      "t": "2025-07-06T21:00:00+08:00",
+      "out": 22728,
+      "restored": 17442,
+      "pending": 5286,
+      "src": "R06"
+    },
+    {
+      "t": "2025-07-07T21:00:00+08:00",
+      "out": 823099,
+      "restored": 622931,
+      "pending": 200168,
+      "src": "R09"
+    },
+    {
+      "t": "2025-07-09T12:00:00+08:00",
+      "restored_rate": 0.91,
+      "src": "EY",
+      "quote": "全國停電戶數逾92萬戶，跨區支援調度，已復電逾84萬戶，復電率91%。"
+    },
+    {
+      "t": "2025-07-10T18:00:00+08:00",
+      "pending": 60583,
+      "restored_rate": 0.937,
+      "src": "P0710"
+    },
+    {
+      "t": "2025-07-11T09:00:00+08:00",
+      "pending": 47711,
+      "restored_rate": 0.9505,
+      "src": "M16"
+    }
+  ],
+  "regional": [
+    {
+      "scope": "嘉義縣市＋臺南市",
+      "base_stations_damaged": 1293,
+      "src": "ITH",
+      "quote": "1,293座行動基地臺因停電或強風毀損",
+      "note": "占全國受損 1,360 座約 95%。"
+    },
+    {
+      "scope": "學甲、七股、北門、將軍（臺南）；東石、布袋（嘉義）",
+      "t": "2025-07-16",
+      "src": "TWM0716",
+      "note": "台灣大哥大：受影響基地台修復逾九成，以上六區基礎設施損壞嚴重仍在搶修（全部位於本案 Sentinel-1 範圍內）。"
+    }
+  ],
+  "satellite_and_mobile_assets": [
+    {
+      "t": "2025-07-10T18:00:00+08:00",
+      "mobile_bts_trucks": 10,
+      "satellite_trucks_oneweb": 22,
+      "area": "嘉義縣、臺南市",
+      "src": "P0710",
+      "quote": "通訊傳播委員會及數位發展部已調度 10 輛行動基地臺車 22 輛衛星行動車(one web)支援嘉義縣及臺南市，確保災區通訊。"
+    },
+    {
+      "t": "2025-07-16",
+      "carrier": "台灣大哥大",
+      "satellite_trucks_oneweb": 10,
+      "area": "嘉義、臺南沿海",
+      "src": "TWM0716",
+      "note": "與上列 22 輛為不同時點、不同口徑（單一業者），不可相加。"
+    }
+  ],
+  "alerts": [
+    {
+      "t": "2025-07-06/07",
+      "type": "颱風強風告警細胞廣播",
+      "times": 4,
+      "areas": "澎湖、雲林、嘉義、臺南",
+      "recipients": 3719000,
+      "src": "EY",
+      "note": "以中華電信用戶推估。"
+    }
+  ],
+  "disaster_roaming": [
+    {
+      "t": "2025-08",
+      "event": "首次啟動災害漫遊先導機制",
+      "area": "臺南七股區、嘉義布袋鎮及部分周邊區域",
+      "src": "ITH",
+      "note": "颱風登陸後約 1 個月；報導未載確切日期。"
+    },
+    {
+      "t": "2025-10-23",
+      "event": "NCC 簽定災害漫遊作業要點（啟動行動通訊災害漫遊機制作業要點）",
+      "src": "PTS",
+      "note": "NCC 表示現行機制為事後被動啟動，災前無法申請漫遊。"
+    }
+  ],
+  "known_gaps": [
+    "缺第 7、8 報（7/7 上午，基地台待修尖峰）與第 10–15 報；第 9 報為第一個含基地台數字的時點。",
+    "全部為全國或縣市層級；無鄉鎮、無分業者的基地台時間序列。",
+    "災害漫遊先導啟動的確切日期待查（NCC 新聞稿）。"
+  ]
+}

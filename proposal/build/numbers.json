@@ -1,0 +1,818 @@
+{
+ "danas_landfall": {
+  "display": "2025 年 7 月 6 日 23:40",
+  "value": null,
+  "type": "真實",
+  "step": "R06/EY"
+ },
+ "danas_bs_21h": {
+  "display": "1,357",
+  "value": 1357,
+  "type": "真實",
+  "step": "R09"
+ },
+ "danas_bs_pending_21h": {
+  "display": "826",
+  "value": 826,
+  "type": "真實",
+  "step": "R09"
+ },
+ "danas_bs_pending_21h_pct": {
+  "display": "61%",
+  "value": 0.61,
+  "type": "真實",
+  "step": "R09"
+ },
+ "danas_bs_60h": {
+  "display": "1,360",
+  "value": 1360,
+  "type": "真實",
+  "step": "EY"
+ },
+ "danas_bs_pending_60h": {
+  "display": "373",
+  "value": 373,
+  "type": "真實",
+  "step": "EY"
+ },
+ "danas_bs_pending_60h_pct": {
+  "display": "27%",
+  "value": 0.274,
+  "type": "真實",
+  "step": "EY"
+ },
+ "danas_power_pending_60h_pct": {
+  "display": "9%",
+  "value": 0.09,
+  "type": "真實",
+  "step": "EY"
+ },
+ "danas_bs_half_life": {
+  "display": "約 34 小時",
+  "value": 33.9,
+  "type": "真實",
+  "step": "inspect_telecom"
+ },
+ "danas_chianan_bs": {
+  "display": "1,293",
+  "value": 1293,
+  "type": "真實",
+  "step": "iThome"
+ },
+ "danas_chianan_pct": {
+  "display": "95%",
+  "value": 0.95,
+  "type": "真實",
+  "step": "iThome"
+ },
+ "danas_cow": {
+  "display": "10",
+  "value": 10,
+  "type": "真實",
+  "step": "P0710"
+ },
+ "danas_oneweb_trucks": {
+  "display": "22",
+  "value": 22,
+  "type": "真實",
+  "step": "P0710"
+ },
+ "danas_roaming_delay": {
+  "display": "約一個月後（2025 年 8 月）",
+  "value": null,
+  "type": "真實",
+  "step": "iThome"
+ },
+ "danas_flood_points": {
+  "display": "210",
+  "value": 210,
+  "type": "真實",
+  "step": "R09/EY"
+ },
+ "danas_agri_loss": {
+  "display": "約 15.99 億元",
+  "value": 1598620000,
+  "type": "真實",
+  "step": "EY"
+ },
+ "danas_agri_chiayi": {
+  "display": "6.04 億元",
+  "value": 603610000,
+  "type": "真實",
+  "step": "EY"
+ },
+ "ncc_rule": {
+  "display": "單一鄉鎮內業者基地台受損 ≥ 20% 且超過 5 座，且 3 日內修復未達 90%",
+  "value": null,
+  "type": "真實",
+  "step": "CNA 2025-10-27"
+ },
+ "s9_cells": {
+  "display": "775",
+  "value": 775,
+  "type": "模擬",
+  "step": "S9"
+ },
+ "s9_land": {
+  "display": "585",
+  "value": 585,
+  "type": "模擬",
+  "step": "S9"
+ },
+ "s9_sites": {
+  "display": "155",
+  "value": 155,
+  "type": "模擬",
+  "step": "S9"
+ },
+ "s9_obs": {
+  "display": "1,927",
+  "value": 1927,
+  "type": "模擬",
+  "step": "S9"
+ },
+ "cal_power_floor": {
+  "display": "0.6 小時",
+  "value": 0.6,
+  "type": "實測",
+  "step": "S9-cal"
+ },
+ "cal_power_tau": {
+  "display": "17.5 小時",
+  "value": 17.5,
+  "type": "實測",
+  "step": "S9-cal"
+ },
+ "cal_site_lambda": {
+  "display": "14.5 小時",
+  "value": 14.5,
+  "type": "實測",
+  "step": "S9-cal"
+ },
+ "cal_site_k": {
+  "display": "0.29",
+  "value": 0.29,
+  "type": "實測",
+  "step": "S9-cal"
+ },
+ "cal_r09_model": {
+  "display": "60.7%",
+  "value": 0.607,
+  "type": "模擬",
+  "step": "S9-cal"
+ },
+ "cal_ey_model": {
+  "display": "25.0%",
+  "value": 0.25,
+  "type": "模擬",
+  "step": "S9-cal"
+ },
+ "cal_poweronly_21h": {
+  "display": "48.0%",
+  "value": 0.48,
+  "type": "模擬",
+  "step": "S9-cal"
+ },
+ "cal_poweronly_60h": {
+  "display": "6.0%",
+  "value": 0.06,
+  "type": "模擬",
+  "step": "S9-cal"
+ },
+ "p0_recall": {
+  "display": "68.76%",
+  "value": 0.6876,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "p0_latency": {
+  "display": "22.94 小時",
+  "value": 22.94,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "p1_fraud": {
+  "display": "100%",
+  "value": 1.0,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "p2_recall": {
+  "display": "95.37%",
+  "value": 0.9537,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "p2_fraud": {
+  "display": "1.12%",
+  "value": 0.0112,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "dmg_detected": {
+  "display": "58",
+  "value": 58,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "dmg_total": {
+  "display": "66",
+  "value": 66,
+  "type": "模擬",
+  "step": "S10"
+ },
+ "tle_oneweb": {
+  "display": "651",
+  "value": 651,
+  "type": "真實",
+  "step": "D1"
+ },
+ "tle_starlink": {
+  "display": "10,656",
+  "value": 10656,
+  "type": "真實",
+  "step": "D1"
+ },
+ "tle_date": {
+  "display": "2026 年 10 月 11 日",
+  "value": null,
+  "type": "真實",
+  "step": "D1"
+ },
+ "ow_shell": {
+  "display": "645",
+  "value": 645,
+  "type": "實測",
+  "step": "S11a"
+ },
+ "sl_shell": {
+  "display": "10,092",
+  "value": 10092,
+  "type": "實測",
+  "step": "S11a"
+ },
+ "ow_gap55": {
+  "display": "16.2%",
+  "value": 0.162,
+  "type": "實測",
+  "step": "S11b"
+ },
+ "ow_gap55_max": {
+  "display": "20 分鐘",
+  "value": 20,
+  "type": "實測",
+  "step": "S11b"
+ },
+ "sl_gap55": {
+  "display": "0.23%",
+  "value": 0.0023,
+  "type": "實測",
+  "step": "S11b"
+ },
+ "ow_vis40": {
+  "display": "3.4",
+  "value": 3.38,
+  "type": "實測",
+  "step": "S11b"
+ },
+ "sl_vis25": {
+  "display": "40.6",
+  "value": 40.55,
+  "type": "實測",
+  "step": "S11b"
+ },
+ "ow_avail": {
+  "display": "80.3%",
+  "value": 0.803,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "ow_rain_heavy": {
+  "display": "28.0%",
+  "value": 0.2797,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "ow_rain_sens": {
+  "display": "19.6%～35.6%",
+  "value": null,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "sl_avail": {
+  "display": "100%",
+  "value": 1.0,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "d2d_avail": {
+  "display": "59.3%",
+  "value": 0.5926,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "ow_rate": {
+  "display": "644 Mbps",
+  "value": 644.1,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "sl_rate": {
+  "display": "1,287 Mbps",
+  "value": 1287.4,
+  "type": "模擬",
+  "step": "S11c"
+ },
+ "d2d_rate": {
+  "display": "4 Mbps",
+  "value": 4.0,
+  "type": "真實",
+  "step": "D2C 實測文獻"
+ },
+ "fspl_ow": {
+  "display": "178.60 dB",
+  "value": 178.6,
+  "type": "實測",
+  "step": "S11c test"
+ },
+ "fspl_sl": {
+  "display": "179.58 dB",
+  "value": 179.58,
+  "type": "實測",
+  "step": "S11c test"
+ },
+ "p838_err": {
+  "display": "0.009%",
+  "value": 9e-05,
+  "type": "實測",
+  "step": "S11c test"
+ },
+ "s12_groups": {
+  "display": "741",
+  "value": 741,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "isolated": {
+  "display": "62.7%",
+  "value": 0.627,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e1_l1": {
+  "display": "36.6%",
+  "value": 0.3658,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e1_l2": {
+  "display": "71.4%",
+  "value": 0.7135,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e1_l3": {
+  "display": "73.1%",
+  "value": 0.7314,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_greedy": {
+  "display": "1.29",
+  "value": 1.292,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_hyst": {
+  "display": "1.44",
+  "value": 1.437,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_pred": {
+  "display": "0.069",
+  "value": 0.069,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_cut": {
+  "display": "94.7%",
+  "value": 0.947,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_served_greedy": {
+  "display": "91.5%",
+  "value": 0.9151,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e2_served_pred": {
+  "display": "93.8%",
+  "value": 0.9377,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_fcfs_imp": {
+  "display": "57.4%",
+  "value": 0.5743,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_claim_imp": {
+  "display": "75.0%",
+  "value": 0.7499,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_ver_imp": {
+  "display": "16.3%",
+  "value": 0.1626,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_nolp_imp": {
+  "display": "55.9%",
+  "value": 0.5587,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_fcfs_waste": {
+  "display": "16.4%",
+  "value": 0.1639,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_claim_waste": {
+  "display": "39.8%",
+  "value": 0.3981,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_ver_waste": {
+  "display": "6.5%",
+  "value": 0.0654,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_nodec_waste": {
+  "display": "41.2%",
+  "value": 0.412,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_fcfs_served": {
+  "display": "58.3%",
+  "value": 0.5826,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_claim_served": {
+  "display": "50.1%",
+  "value": 0.5008,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_ver_served": {
+  "display": "73.1%",
+  "value": 0.7314,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_jain_claim": {
+  "display": "0.689",
+  "value": 0.689,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "e3_jain_ver": {
+  "display": "0.986",
+  "value": 0.986,
+  "type": "模擬",
+  "step": "S12"
+ },
+ "aoi_pop": {
+  "display": "20 萬人",
+  "value": 200000,
+  "type": "假設",
+  "step": "S12"
+ },
+ "gate_v2": {
+  "display": "1,066",
+  "value": 1066,
+  "type": "實測",
+  "step": "Gate v2"
+ },
+ "gate_v3": {
+  "display": "804",
+  "value": 804,
+  "type": "實測",
+  "step": "Gate v3"
+ },
+ "gate_cut": {
+  "display": "24.6%",
+  "value": 0.246,
+  "type": "實測",
+  "step": "Gate v3"
+ },
+ "gas_v2": {
+  "display": "228,976",
+  "value": 228976,
+  "type": "實測",
+  "step": "S8"
+ },
+ "gas_v3": {
+  "display": "208,779",
+  "value": 208779,
+  "type": "實測",
+  "step": "S8"
+ },
+ "lp_phone": {
+  "display": "18.7 公尺",
+  "value": 18.73,
+  "type": "實測",
+  "step": "S6"
+ },
+ "lp_node": {
+  "display": "5.3 公尺",
+  "value": 5.32,
+  "type": "實測",
+  "step": "S6"
+ },
+ "lp_honest_fr": {
+  "display": "0.12%",
+  "value": 0.0012,
+  "type": "實測",
+  "step": "S6"
+ },
+ "s7_batch": {
+  "display": "33/33",
+  "value": null,
+  "type": "實測",
+  "step": "S7"
+ },
+ "s1_scenes": {
+  "display": "6",
+  "value": 6,
+  "type": "真實",
+  "step": "D1"
+ },
+ "s13_noise_sd": {
+  "display": "1.19 dB",
+  "value": 1.19,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_td": {
+  "display": "−3.18 dB",
+  "value": -3.18,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_vv_err": {
+  "display": "19.2%",
+  "value": 0.192,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_vh_err": {
+  "display": "10.9%",
+  "value": 0.109,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_dark": {
+  "display": "1.67 平方公里",
+  "value": 1.67,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_dark_ratio": {
+  "display": "7.0 倍",
+  "value": 7.02,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_persist": {
+  "display": "1.22 平方公里",
+  "value": 1.22,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_transient": {
+  "display": "0.46 平方公里",
+  "value": 0.46,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_recov": {
+  "display": "2.25 平方公里",
+  "value": 2.25,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_recov_ratio": {
+  "display": "9.4 倍",
+  "value": 9.44,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_cells": {
+  "display": "23",
+  "value": 23,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_cells_n": {
+  "display": "197",
+  "value": 197,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_cells_ratio": {
+  "display": "24 倍",
+  "value": 24.33,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_cv_fa": {
+  "display": "0.48%",
+  "value": 0.0048,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_zk": {
+  "display": "16/16",
+  "value": null,
+  "type": "實測",
+  "step": "S13"
+ },
+ "s13_zk_ms": {
+  "display": "約 0.8 秒",
+  "value": 0.8,
+  "type": "實測",
+  "step": "S13"
+ },
+ "pkt": {
+  "display": "244 位元組",
+  "value": 244,
+  "type": "實測",
+  "step": "S14"
+ },
+ "pkt_raw": {
+  "display": "372 位元組",
+  "value": 372,
+  "type": "實測",
+  "step": "S14"
+ },
+ "pkt_flips": {
+  "display": "1,952",
+  "value": 1952,
+  "type": "實測",
+  "step": "S14"
+ },
+ "chain_tests": {
+  "display": "19/19",
+  "value": null,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_tamper_before": {
+  "display": "約 10 億",
+  "value": 1020000000.0,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_tamper_after": {
+  "display": "437,431",
+  "value": 437431,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_mark": {
+  "display": "96,612",
+  "value": 96612,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_dmg": {
+  "display": "291,611",
+  "value": 291611,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_haz": {
+  "display": "96,534",
+  "value": 96534,
+  "type": "實測",
+  "step": "S14"
+ },
+ "gas_rej": {
+  "display": "116,716",
+  "value": 116716,
+  "type": "實測",
+  "step": "S14"
+ },
+ "up_n": {
+  "display": "4,341",
+  "value": 4341,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_noground": {
+  "display": "98.8%",
+  "value": 0.988,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_ground_undeliv": {
+  "display": "54.9%",
+  "value": 0.549,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_ground_10": {
+  "display": "0.7%",
+  "value": 0.007,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_d2d_10": {
+  "display": "78.9%",
+  "value": 0.789,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_d2d_60": {
+  "display": "100%",
+  "value": 1.0,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "up_d2d_median": {
+  "display": "0.78 分鐘",
+  "value": 0.78,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "certs": {
+  "display": "793",
+  "value": 793,
+  "type": "模擬",
+  "step": "S14"
+ },
+ "gas_total": {
+  "display": "1.04 億",
+  "value": 103577042,
+  "type": "實測",
+  "step": "S14"
+ },
+ "cost_mainnet": {
+  "display": "約新臺幣 1,050 元",
+  "value": 1048,
+  "type": "實測",
+  "step": "S14＋市價"
+ },
+ "cost_l2": {
+  "display": "約新臺幣 170 元",
+  "value": 166,
+  "type": "實測",
+  "step": "S14＋市價"
+ },
+ "cost_per_gwei": {
+  "display": "約新臺幣 8,300 元",
+  "value": 8319,
+  "type": "實測",
+  "step": "S14＋市價"
+ },
+ "cost_per_cert": {
+  "display": "約新臺幣 1.3 元",
+  "value": 1.32,
+  "type": "實測",
+  "step": "S14＋市價"
+ },
+ "eth_price": {
+  "display": "2,504.20 美元",
+  "value": 2504.2,
+  "type": "真實",
+  "step": "Fortune 2026-10-14"
+ },
+ "gas_mainnet": {
+  "display": "0.126 gwei",
+  "value": 0.126,
+  "type": "真實",
+  "step": "Etherscan 2026-10-14"
+ },
+ "gas_arb": {
+  "display": "0.02 gwei",
+  "value": 0.02,
+  "type": "真實",
+  "step": "Arbiscan 2026-10-15"
+ },
+ "usd_twd": {
+  "display": "32.073",
+  "value": 32.073,
+  "type": "真實",
+  "step": "中央社 2026-10-14"
+ }
+}

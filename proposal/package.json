@@ -1,0 +1,11 @@
+{
+  "name": "aether-link-proposal",
+  "private": true,
+  "description": "實作構想書組版（docx-js）",
+  "scripts": {
+    "build": "cd .. && python3 proposal/numbers.py && node proposal/build_docx.js"
+  },
+  "dependencies": {
+    "docx": "9.7.1"
+  }
+}

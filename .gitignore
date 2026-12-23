@@ -5,3 +5,14 @@ zk/tests/*.results.json
 sim/*.json
 *.ptau
 *.zkey
+
+# 外部原始資料（可重新下載）；來源紀錄保留
+data/raw/**
+!data/raw/MANIFEST.md
+!data/raw/SHA256SUMS.txt
+
+data/raw/
+*.ptau
+*.tgz
+*.zip
+node_modules/

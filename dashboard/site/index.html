@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AETHER-LINK 穹頂鏈｜指揮艙</title>
+<meta name="description" content="災變智慧鏈路與可驗證衛星資源調度平台：丹娜絲颱風七股案例的指揮艙展示（真實 Sentinel-1 證據、零知識證明封包、本地測試鏈）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2e5a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M5 22 L27 10' stroke='%232f8cff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="stage">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" id="brandMark"></div>
+      <div>
+        <div class="t1">AETHER-LINK 穹頂鏈<small>指揮艙</small></div>
+        <div class="t2">災變智慧鏈路與可驗證衛星資源調度平台</div>
+      </div>
+    </div>
+    <div class="mid">
+      <span class="chip" id="chipEvent"></span>
+      <span class="chip" id="chipRole"></span>
+      <span class="chip" id="chipChain"></span>
+    </div>
+    <div class="clock"><div class="c1 num" id="clock1"></div><div class="c2" id="clock2"></div></div>
+  </header>
+
+  <nav class="steps" id="steps"></nav>
+
+  <main>
+    <section class="card mapcard">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="maphead"><div class="maptitle" id="mapTitle"></div></div>
+      <div class="zoombar">
+        <button class="btn" id="zAll">全區</button>
+        <button class="btn" id="zFocus">七股</button>
+        <button class="btn" id="zLayer">雷達變化圖層</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="caption" id="caption"></div>
+      <div id="overlay"></div>
+    </section>
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="help" id="help"><div class="box">
+    <h3 style="margin-bottom:8px">操作與錄影快捷鍵</h3>
+    <div><kbd>→</kbd><kbd>Space</kbd>下一步　<kbd>←</kbd>上一步　<kbd>0</kbd>–<kbd>6</kbd>跳到該步驟　<kbd>V</kbd>驗證情境</div>
+    <div><kbd>P</kbd>自動播放（錄影用，含游標）　<kbd>R</kbd>重設　<kbd>F</kbd>全螢幕　<kbd>H</kbd>顯示／關閉本說明</div>
+    <div>網址加上 <span class="mono">?autoplay=1</span> 開啟即自動播放；<span class="mono">#3</span> 直接開到步驟 3。</div>
+    <div class="small" style="margin-top:8px">本頁為展示系統：雷達影像、星座軌道、零知識證明與封包為真實資料或實驗室實測紀錄；停機回報、派遣方案為模擬；合約結果來自本地測試鏈（Foundry）。</div>
+  </div></div>
+</div>
+<script src="data/bundle.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

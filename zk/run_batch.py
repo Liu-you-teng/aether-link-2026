@@ -1,6 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
+"""
+run_batch.py — S7 批次零知識證明：逐筆產生 witness → Groth16 證明 → 驗證，並與 Python 參考判定比對
+ 
+每一筆測試向量都附有 expected_int_decision（fqs.py 整數判定的「標準答案」）。
+本程式用 snarkjs CLI 實際跑一遍，確認電路的接受/拒絕與標準答案完全一致。
+  - 判定不通過的輸入，在 witness 階段就會因約束不成立而失敗 → 拒絕（無法產生證明）
+  - 判定通過的輸入，必須能產生證明且驗證通過 → 接受
+ 
+執行：
+  python3 zk/run_batch.py location_proof out/exp/location_proof_zk_batch.json
+  python3 zk/run_batch.py location_proof zk/tests/adversarial_location.json
+ 
+輸出：<輸入檔名>.results.json（含公開訊號與 Solidity calldata，供 S8 合約測試使用）
+需要：snarkjs CLI（npm i -g snarkjs）、S4 編譯產物、S5 信任設定產物
+"""
 import json
 import os
 import re
@@ -56,16 +70,16 @@ def prove_one(circuit, inp, work):
     fin, fw, fp, fpub = (os.path.join(work, n) for n in ("input.json", "w.wtns", "proof.json", "public.json"))
     with open(fin, "w") as f:
         json.dump(inp, f)
-    t0 = time.time()
+    t0 = time.perf_counter()
     code, log = sh(["snarkjs", "wtns", "calculate", wasm, fin, fw])
     if code != 0 or not os.path.exists(fw):
-        return {"accepted": False, "error": explain_failure(log), "ms": round((time.time() - t0) * 1000)}
+        return {"accepted": False, "error": explain_failure(log), "ms": round((time.perf_counter() - t0) * 1000)}
     code, log = sh(["snarkjs", "groth16", "prove", zkey, fw, fp, fpub])
     if code != 0:
-        return {"accepted": False, "error": "prove failed: " + explain_failure(log), "ms": round((time.time() - t0) * 1000)}
+        return {"accepted": False, "error": "prove failed: " + explain_failure(log), "ms": round((time.perf_counter() - t0) * 1000)}
     code, log = sh(["snarkjs", "groth16", "verify", vkey, fpub, fp])
     ok = code == 0 and "OK" in log
-    ms = round((time.time() - t0) * 1000)
+    ms = round((time.perf_counter() - t0) * 1000)
     with open(fpub) as f:
         pub = json.load(f)
     code, cd = sh(["snarkjs", "zkey", "export", "soliditycalldata", fpub, fp])
